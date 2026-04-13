@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Na Jaemin - Official Fanpage</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #000;
+            color: #fff;
+            line-height: 1.8;
+        }
+        /* Header dengan Gradasi Hijau NCT dan Hitam */
+        header {
+            height: 100vh;
+            background: linear-gradient(to bottom, rgba(137, 245, 5, 0.4), #000), 
+                        url('https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?q=80&w=1974');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        h1 { font-size: 4.5rem; color: #81ec04; text-shadow: 0 0 20px #81ec04; margin: 0; }
+        nav {
+            background: rgba(0,0,0,0.9);
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #81ec04;
+        }
+        nav a { color: #81ec04; text-decoration: none; margin: 0 20px; font-weight: bold; }
+        .container { max-width: 1000px; margin: auto; padding: 60px 20px; }
+        .journey-section {
+            background: rgba(129, 236, 4, 0.05);
+            padding: 40px;
+            border-radius: 20px;
+            border-left: 5px solid #81ec04;
+            margin-bottom: 50px;
+        }
+        .bio-card {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            background: #111;
+            padding: 30px;
+            border-radius: 20px;
+            flex-wrap: wrap;
+        }
+        .profile-frame {
+            width: 300px;
+            height: 300px;
+            border: 3px solid #81ec04;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+        .profile-frame img { width: 100%; height: 100%; object-fit: cover; }
+        .admin-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #81ec04;
+            color: #000;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(129, 236, 4, 0.4);
+        }
+        [contenteditable="true"] { border: 1px dashed #81ec04; padding: 5px; background: rgba(255,255,255,0.1); }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html">HOME</a>
+    <a href="koleksi.html">ALBUM & MERCH</a>
+</nav>
+
+<header>
+    <h1 id="edit-title">Na Jaemin NCT Dream</h1>
+</header>
+
+<div class="container">
+    <section class="journey-section">
+        <h2 style="color: #81ec04;">Perjalanan Karier</h2>
+        <div id="edit-journey">
+            <p>Na Jaemin ditemukan oleh pemandu bakat SM Entertainment melalui sistem <strong>street casting</strong> yang sangat unik. Ia sedang melakukan kegiatan sukarelawan memungut sampah dan membagikan pamflet di jalanan ketika staf agensi mendekatinya. Setelah melalui masa pelatihan, ia resmi melakukan <strong>debut pada 25 Agustus 2016</strong> bersama unit remaja NCT Dream melalui single "Chewing Gum".</p>
+            <p>Sempat hiatus pada 2017 karena cedera punggung, Jaemin kembali pada era "Go" (2018) dengan pesona yang lebih dewasa. Saat ini, Jaemin dan grupnya telah mencapai puncak popularitas global. NCT Dream telah menjadi "Quadruple Million Seller", dan Jaemin sendiri dikenal sebagai salah satu visual serta idol pria paling berpengaruh di industri K-Pop dengan jutaan pengikut di media sosial.</p>
+        </div>
+    </section>
+
+    <section class="bio-card">
+        <div class="profile-frame">
+            <img src="https://asset.tribunnews.com/WhoVfbDXgQwAzAbkUd9Mey1hoi8=/1200x675/filters:upscale():quality(30):format(webp):focal(0.5x0.5:0.5x0.5)/sultra/foto/bank/originals/na-jaemin.jpg" alt="Jaemin">
+        </div>
+        <div class="bio-info">
+            <h2 id="edit-name" style="color: #81ec04; font-size: 2.5rem; margin: 0;">Jaemin</h2>
+            <p><strong>Nama Lengkap:</strong> Na Jae-min</p>
+            <p><strong>Tanggal Lahir:</strong> 13 Agustus 2000</p>
+            <p><strong>Zodiak:</strong> Leo</p>
+            <p><strong>Grup:</strong> NCT Dream, NCT U</p>
+        </div>
+    </section>
+</div>
+
+<button class="admin-btn" onclick="toggleAdmin()">Mode Admin: OFF</button>
+
+<script>
+    function toggleAdmin() {
+        const btn = document.querySelector('.admin-btn');
+        const ids = ['edit-title', 'edit-journey', 'edit-name'];
+        const isEditing = btn.innerText === "Mode Admin: OFF";
+
+        btn.innerText = isEditing ? "Mode Admin: ON (Simpan)" : "Mode Admin: OFF";
+        btn.style.backgroundColor = isEditing ? "#fff" : "#81ec04";
+
+        ids.forEach(id => {
+            const el = document.getElementById(id);
+            el.contentEditable = isEditing;
+            if (!isEditing) {
+                localStorage.setItem(id, el.innerHTML);
+            }
+        });
+        if (!isEditing) alert("Perubahan disimpan secara lokal!");
+    }
+
+    window.onload = () => {
+        ['edit-title', 'edit-journey', 'edit-name'].forEach(id => {
+            if (localStorage.getItem(id)) {
+                document.getElementById(id).innerHTML = localStorage.getItem(id);
+            }
+        });
+    };
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Album & Merchandise - NCT Dream</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #000;
+            color: #fff;
+        }
+        nav {
+            background: #000;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 2px solid #81ec04;
+        }
+        nav a { color: #81ec04; text-decoration: none; margin: 0 20px; font-weight: bold; }
+        .container { max-width: 800px; margin: auto; padding: 50px 20px; }
+        h2 { color: #81ec04; border-bottom: 1px solid #333; padding-bottom: 10px; margin-top: 40px; }
+        .list-item {
+            background: #111;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .price { color: #81ec04; font-weight: bold; }
+        .footer-contact {
+            text-align: center;
+            margin-top: 60px;
+            padding: 40px;
+            background: linear-gradient(45deg, #1a3a0a, #000);
+            border-radius: 20px;
+            border: 1px solid #81ec04;
+        }
+        .phone-link {
+            font-size: 1.5rem;
+            color: #81ec04;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html">HOME</a>
+    <a href="koleksi.html">ALBUM & MERCH</a>
+</nav>
+
+<div class="container">
+    <h2>Diskografi Album</h2>
+    <div class="list-item">Chewing Gum (Debut Single)</div>
+    <div class="list-item">We Young (1st Mini Album)</div>
+    <div class="list-item">Hot Sauce (1st Full Album)</div>
+    <div class="list-item">Hello Future (Repackage)</div>
+    <div class="list-item">Glitch Mode (2nd Full Album)</div>
+    <div class="list-item">ISTJ (3rd Full Album)</div>
+    <div class="list-item">Dreamscape (2024 Album)</div>
+
+    <h2>Merchandise Resmi</h2>
+    <div class="list-item">
+        <span>Official Fanlight (Lightstick) v2</span>
+        <span class="price">Rp 850.000</span>
+    </div>
+    <div class="list-item">
+        <span>NCT Dream Official Slogan</span>
+        <span class="price">Rp 250.000</span>
+    </div>
+    <div class="list-item">
+        <span>Album ISTJ (Photobook Ver.)</span>
+        <span class="price">Rp 320.000</span>
+    </div>
+    <div class="list-item">
+        <span>Jaemin Photo Set</span>
+        <span class="price">Rp 150.000</span>
+    </div>
+    <div class="list-item">
+        <span>NCT Dream Eco Bag</span>
+        <span class="price">Rp 400.000</span>
+    </div>
+
+    <div class="footer-contact">
+        <h3>Hubungi Admin untuk Pemesanan</h3>
+        <p>WhatsApp:</p>
+        <a href="https://wa.me/6281277510513" class="phone-link">+6281277510513</a>
+    </div>
+</div>
+
+</body>
+</html>
